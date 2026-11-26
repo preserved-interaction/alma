@@ -1,4 +1,5 @@
 include(GNUInstallDirs)
+option(WEBKIT_SYSTEM "Link against the webkitgtk-6.0 that pkg-config finds, such as the one in the GNOME Flatpak runtime" OFF)
 option(WEBKIT_PREBUILT "Link against a WebKit already installed in the install prefix instead of building the submodule" OFF)
 add_library(WebKit STATIC ${WEBKIT_SOURCE_DIR}/../../cmake/dummy.cpp)
 install(TARGETS WebKit EXPORT orion_coreConfig
@@ -18,6 +19,15 @@ if(ENABLE_WEBKIT)
 
     set(WEBKIT_SOURCE_DIR "${WEBKIT_SOURCE_DIR}")
     set(WEBKIT_BINARY_DIR "${CMAKE_BINARY_DIR}/WebKit")
+
+	if(WEBKIT_SYSTEM)
+		pkg_check_modules(WEBKITGTK REQUIRED IMPORTED_TARGET webkitgtk-6.0)
+		set(WebKit_FOUND 1)
+		set_target_properties(WebKit PROPERTIES OUTPUT_NAME "_dummy_")
+		target_link_libraries(WebKit PUBLIC PkgConfig::WEBKITGTK)
+		target_compile_definitions(WebKit PUBLIC ENABLE_WEBKIT=1)
+		return()
+	endif()
 
 	if(WEBKIT_PREBUILT)
 		if(NOT EXISTS "${CMAKE_INSTALL_FULL_LIBDIR}/libwebkitgtk-6.0.so")

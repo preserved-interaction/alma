@@ -58,6 +58,7 @@ if(NOT EXISTS ${FLATPAK_BINARY_DIR} OR NOT EXISTS ${FLATPAK_INSTALL_DIR})
             -DCMAKE_INSTALL_PREFIX=/app
             -DENABLE_WEBKIT=${ENABLE_WEBKIT}
             -DWEBKIT_PREBUILT=${WEBKIT_PREBUILT}
+            -DWEBKIT_SYSTEM=${WEBKIT_SYSTEM}
             # When adding/changing/removing CMake variables here, always delete build/<preset> directory to ensure
             # that the changes take effect. Otherwise, CMake cache will not be updated and the changes will be ignored.
             -DORION_COMMON_USE_GLIB=${ORION_COMMON_USE_GLIB}
