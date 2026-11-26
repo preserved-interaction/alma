@@ -1172,7 +1172,7 @@ orion_webkit_webview_decide_policy_response(WebKitWebView* self, WebKitPolicyDec
                             g_free(heading);
                         }
                         adw_alert_dialog_set_body(ADW_ALERT_DIALOG(alert),
-                            _("You can change which websites can download files in Orion Websites preferences."));
+                            _("You can change which websites can download files in Alma Websites preferences."));
                         adw_alert_dialog_add_responses(ADW_ALERT_DIALOG(alert),
                             "deny", _("Don't Allow"),
                             "allow", _("Allow"),
@@ -1491,7 +1491,7 @@ orion_webkit_webview_load_failed(WebKitWebView* web_view, WebKitLoadEvent load_e
 
     if (error_code == 1) {
         ErrorPageBuilder(web_view)
-            .set_title(_("Orion can't open this page"))
+            .set_title(_("Alma can't open this page"))
             .set_description(_("An SSL error has occurred and a secure connection to the server cannot be made."))
             .set_url(url)
             .hide_adblocker_button(true)
@@ -1511,7 +1511,7 @@ orion_webkit_webview_load_failed(WebKitWebView* web_view, WebKitLoadEvent load_e
     } else {
         //Generic network/load error
         ErrorPageBuilder(web_view)
-            .set_title(_("Orion can't open this page"))
+            .set_title(_("Alma can't open this page"))
             .set_description(_("Could not connect to the server."))
             .set_url(url)
             .hide_adblocker_button(true)

@@ -132,7 +132,7 @@ on_reset_clicked(GtkButton* button, gpointer user_data)
 
     adw_alert_dialog_format_body_markup(
         ADW_ALERT_DIALOG(dialog),
-        _("<b>Are you sure you want to reset Orion?</b>\n\nYou cannot undo this operation."));
+        _("<b>Are you sure you want to reset Alma?</b>\n\nYou cannot undo this operation."));
 
     adw_alert_dialog_add_responses(
         ADW_ALERT_DIALOG(dialog),

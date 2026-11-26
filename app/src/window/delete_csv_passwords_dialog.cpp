@@ -36,7 +36,7 @@ set_title_label(DeleteCsvPasswordsDialog* self)
     defer([filename]{ g_free(filename); });
 
     std::string title = orion::text::translatef(
-        "Orion successfully imported %1$s. Do you want to delete ‘%2$s’?",
+        "Alma successfully imported %1$s. Do you want to delete ‘%2$s’?",
         s.c_str(), filename
     );
     gtk_label_set_text(self->title_label, title.c_str());

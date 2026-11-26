@@ -73,13 +73,13 @@ about_dialog_new_adw()
     );
 
     g_object_set(G_OBJECT(dialog),
-        "application-name", "Orion",
+        "application-name", "Alma",
         "application-icon", "orion-logo",
         "version", version.c_str(),
         "website", "https://kagi.com/orion/",
         "comments", _("A fast, private browser."),
         "copyright", "© 2025-2026 Kagi",
-        "issue-url", "https://github.com/kagisearch/orion-linux/issues/new",
+        "issue-url", "https://github.com/preserved-interaction/alma/issues/new",
         "support-url", "https://orionfeedback.org/",
         "license-type", GTK_LICENSE_CUSTOM,
         "license", "", // TODO: fill actual license text here

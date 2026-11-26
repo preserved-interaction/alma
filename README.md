@@ -305,13 +305,13 @@ taskset -c 0-15 cmake --build --preset flatpak-webkit-release
 
 Install flatpak package and run it:
 ```
-flatpak install --user install/flatpak-webkit-release/oriongtk.flatpak
-flatpak run com.kagi.Orion
+flatpak install --user install/flatpak-webkit-release/alma.flatpak
+flatpak run io.github.preserved_interaction.Alma
 ```
 
 Export flatpak repo and package (useful for Flatpak Manager release):
 ```
-( BRANCH=$(git branch --show-current) ARCH=$(uname -m) && mkdir -p build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH && flatpak build-export build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH/repo build/flatpak-webkit-release/export beta && cp install/flatpak-webkit-release/oriongtk.flatpak build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH/ && ( cd build/flatpak-webkit-release/flatpak-export && zip -qr orion-$ARCH.zip $BRANCH/$ARCH/ ) )
+( BRANCH=$(git branch --show-current) ARCH=$(uname -m) && mkdir -p build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH && flatpak build-export build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH/repo build/flatpak-webkit-release/export beta && cp install/flatpak-webkit-release/alma.flatpak build/flatpak-webkit-release/flatpak-export/$BRANCH/$ARCH/ && ( cd build/flatpak-webkit-release/flatpak-export && zip -qr orion-$ARCH.zip $BRANCH/$ARCH/ ) )
 ```
 The resulting ZIP file contains both flatpak package and flatpak repo directory and is in `build/flatpak-webkit-release/flatpak-export/orion-$ARCH.zip` where $ARCH is host architecture (currently, x86_64 or aarch64).
 

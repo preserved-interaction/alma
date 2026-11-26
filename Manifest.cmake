@@ -1,15 +1,14 @@
 # flatpak reverse domain
-set(DEVELOPER_ID "com.kagi")
-set(DEVELOPER_NAME "Kagi")
+set(DEVELOPER_ID "io.github.preserved_interaction")
+set(DEVELOPER_NAME "Preserved Interaction")
 
-set(APPLICATION_ID_SUFFIX "Orion")
+set(APPLICATION_ID_SUFFIX "Alma")
 set(NATIVE_APPLICATION_ID_SUFFIX "native")
 
 # lower case, no dashes
-set(APPLICATION_COMMAND "oriongtk")
+set(APPLICATION_COMMAND "alma")
 
-# Note: Set this to "Orion" when building stable release versions
-set(APPLICATION_NAME "Orion Beta")
+set(APPLICATION_NAME "Alma")
 
 # Note: When the version string is in the form "0.1.0-dev", GNOME Software will only show "0.1.0" and the description
 # of Release Notes will be displayed as empty.
@@ -18,10 +17,10 @@ set(APPLICATION_VERSION "0.4.3")
 # Note: Set this to FALSE when building stable release versions
 set(APPLICATION_IS_BETA TRUE)
 
-set(APPLICATION_SUMMARY "Orion Web Browser by Kagi")
+set(APPLICATION_SUMMARY "Alma Web Browser")
 
-set(APPLICATION_HOMEPAGE "https://kagi.com/orion/")
-set(APPLICATION_BUGTRACKER "https://orionfeedback.org/")
+set(APPLICATION_HOMEPAGE "https://github.com/preserved-interaction/alma")
+set(APPLICATION_BUGTRACKER "https://github.com/preserved-interaction/alma/issues")
 
 set(APPICATION_SCREENSHOTS
     "https://storage.googleapis.com/prod-kagi-lab-kagi-cms/Orion_StartPage_system.png"

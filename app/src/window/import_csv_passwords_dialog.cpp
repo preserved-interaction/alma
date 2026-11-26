@@ -40,8 +40,8 @@ set_title_label(ImportCsvPasswordsDialog* self)
     );
 
     std::string title = orion::text::translatef(
-        "Orion successfully imported %1$s, but was unable to import"
-        " %2$s because Orion already had passwords saved for those"
+        "Alma successfully imported %1$s, but was unable to import"
+        " %2$s because Alma already had passwords saved for those"
         " websites and user names.",
         s1.c_str(), s2.c_str()
     );

@@ -80,7 +80,7 @@ template $SettingsDialog: Adw.Dialog {
                 halign: end;
                 Label {
                   margin-end:15;
-                  label:_("Orion opens with:");
+                  label:_("Alma opens with:");
                 }
               }
               Box box1{
@@ -287,7 +287,7 @@ template $SettingsDialog: Adw.Dialog {
                       }
                       StringList {
                         strings [
-                          _("After Orion exits"),
+                          _("After Alma exits"),
                           _("Upon successful download"),
                           _("Manually"),
                         ]
@@ -388,7 +388,7 @@ template $SettingsDialog: Adw.Dialog {
                   hexpand:true;
                   wrap:true;
                   use-markup:true;
-                  label:_("Orion translations are done by the community, if you wish to contribute, <a href=\"https://kagi.com\">click here</a>"); //TODO: correct link
+                  label:_("Alma translations are done by the community, if you wish to contribute, <a href=\"https://kagi.com\">click here</a>"); //TODO: correct link
                 }
               }
 
@@ -534,7 +534,7 @@ template $SettingsDialog: Adw.Dialog {
                 halign: end;
                 Label {
                   margin-end:15;
-                  label:_("Orion updates:");
+                  label:_("Alma updates:");
                 }
               }
               Box box15{
@@ -546,7 +546,7 @@ template $SettingsDialog: Adw.Dialog {
                 Box box16{
                   CheckButton automaticallyKeepUpToDateButton{
                     sensitive: false; // TODO: implement this
-                    label:_("Automatically keep Orion up to date");
+                    label:_("Automatically keep Alma up to date");
                     map => $on_automatically_keep_up_to_date_check_button_map();
                     toggled => $on_automatically_keep_up_to_date_check_button_toggled();
                   }
@@ -603,7 +603,7 @@ template $SettingsDialog: Adw.Dialog {
               // From Flatpak app, the default browser app cannot be set. That is probably why Flatpak versions of
               // Firefox and Chromium does not show the option to set default browser in their settings.
               Label {
-                label:_("Orion is not your default browser.");
+                label:_("Alma is not your default browser.");
               }
               Button set_default_browser_button {
                 margin-start:20;
@@ -1756,7 +1756,7 @@ template $SettingsDialog: Adw.Dialog {
                   model: StringList {
                     strings [
                       "Libsecret"
-                      // _("Orion keychain"),
+                      // _("Alma keychain"),
                       // _("3d party provider"),
                       // _("None"),
                     ]
@@ -1781,7 +1781,7 @@ template $SettingsDialog: Adw.Dialog {
                       hexpand:true;
                       wrap:true;
                       max-width-chars:60;
-                      label:_("Orion’s Keychain is synced over iCloud. Disable this option to only use system Keychain passwords.");
+                      label:_("Alma’s Keychain is synced over iCloud. Disable this option to only use system Keychain passwords.");
                     }
                   }
                   Button passwordProviderHelpButton {
@@ -1808,7 +1808,7 @@ template $SettingsDialog: Adw.Dialog {
                   column:1;
                 }
                 CheckButton offerToAutofillCheckButton {
-                  label:_("Offer to AutoFill passwords from Orion's Libsecret storage");
+                  label:_("Offer to AutoFill passwords from Alma's Libsecret storage");
                   map => $on_offer_to_autofill_from_orion_keychain_check_button_map();
                   toggled => $on_offer_to_autofill_from_orion_keychain_check_button_toggled();
                 }
@@ -1826,7 +1826,7 @@ template $SettingsDialog: Adw.Dialog {
                       row:1;
                       column:0;
                     }
-                    label:_("Offer to save passwords to Orion's Libsecret storage");
+                    label:_("Offer to save passwords to Alma's Libsecret storage");
                     map => $on_offer_to_save_to_orion_keychain_check_button_map();
                     toggled => $on_offer_to_save_to_orion_keychain_check_button_toggled();
                   }
@@ -1942,7 +1942,7 @@ template $SettingsDialog: Adw.Dialog {
                       _("After six months"),
                       _("After one year"),
                       // separator
-                      _("After Orion exits"),
+                      _("After Alma exits"),
                       _("Manually"),
                     ]
                   };
@@ -1982,7 +1982,7 @@ template $SettingsDialog: Adw.Dialog {
                       _("After six months"),
                       _("After one year"),
                       // separator
-                      _("After Orion exits"),
+                      _("After Alma exits"),
                       _("Manually"),
                     ]
                   };
@@ -2025,7 +2025,7 @@ template $SettingsDialog: Adw.Dialog {
                 margin-bottom:15;
                 Button resetOrionButton {
                   margin-end: 15;
-                  label:_("Reset Orion…");
+                  label:_("Reset Alma…");
                   clicked => $on_reset_orion_clicked();
                 }
                 Button manageCookiesAndDataButton {
@@ -2430,7 +2430,7 @@ template $SettingsDialog: Adw.Dialog {
                   halign:fill;
                   hexpand:true;
                   wrap:true;
-                  label:_("Orion can make any bookmark into a search engine with quick searches. <a href=\"https://help.kagi.com/orion/features/quick-searches.html\">Learn more</a>.");
+                  label:_("Alma can make any bookmark into a search engine with quick searches. <a href=\"https://help.kagi.com/orion/features/quick-searches.html\">Learn more</a>.");
                   activate-link => $on_search_learn_more_link_activated();
                 }
               }
@@ -3291,7 +3291,7 @@ template $SettingsDialog: Adw.Dialog {
                     ]
                     margin-start:24;
                     use-markup:true;
-                    label:_("Read more about <a href=\"https://kagi.com/\">web extensions support</a> in Orion"); //TODO: correct link
+                    label:_("Read more about <a href=\"https://kagi.com/\">web extensions support</a> in Alma"); //TODO: correct link
                   }
                 }
               }
@@ -3401,7 +3401,7 @@ template $SettingsDialog: Adw.Dialog {
                   wrap:true;
                   wrap-mode:word_char;
                   max-width-chars:65;
-                  label:_("Since we are self-funded and only generate revenue from our users directly, we currently offer Orion as a subscripion to cover the cost of development.");
+                  label:_("Since we are self-funded and only generate revenue from our users directly, we currently offer Alma as a subscripion to cover the cost of development.");
                 }
               }
               Box box90{
@@ -3435,7 +3435,7 @@ template $SettingsDialog: Adw.Dialog {
                     pixel-size:20;
                   }
                   Label {
-                    label:_("Access to Orion Release Candidate and Beta versions");
+                    label:_("Access to Alma Release Candidate and Beta versions");
                     margin-start: 4;
                   }
                 }
@@ -3446,7 +3446,7 @@ template $SettingsDialog: Adw.Dialog {
                     pixel-size:20;
                   }
                   Label {
-                    label:_("Access to Orion iOS TestFlight");
+                    label:_("Access to Alma iOS TestFlight");
                     margin-start: 4;
                   }
                 }
@@ -3468,7 +3468,7 @@ template $SettingsDialog: Adw.Dialog {
                     pixel-size:20;
                   }
                   Label {
-                    label:_("Your voice has more weight influencing Orion's product roadmap");
+                    label:_("Your voice has more weight influencing Alma's product roadmap");
                     margin-start: 4;
                   }
                 }

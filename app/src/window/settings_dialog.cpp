@@ -410,7 +410,7 @@ on_password_provider_help_clicked(GtkButton* button, gpointer user_data)
         gtk_widget_set_parent(GTK_WIDGET(dialog->password_provider_help_popover), GTK_WIDGET(button));
     }
 
-    GtkLabel* label = GTK_LABEL(gtk_label_new("— Passwords saved in Orion’s keychain can also be used in macOS / iOS Safari.\n\n— Passwords saved in Safari or 3rd party password providers can be accessed, but not updated.\n\nFor the best Password Autofill experience, import passwords into Orion’s keychain."));
+    GtkLabel* label = GTK_LABEL(gtk_label_new("— Passwords saved in Alma’s keychain can also be used in macOS / iOS Safari.\n\n— Passwords saved in Safari or 3rd party password providers can be accessed, but not updated.\n\nFor the best Password Autofill experience, import passwords into Alma’s keychain."));
 
     gtk_label_set_wrap(label, TRUE);
     gtk_label_set_max_width_chars(label, 40);

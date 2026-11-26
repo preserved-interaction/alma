@@ -23,11 +23,11 @@ def get_appstream_version(
   return release.get("version") if release is not None else None
 
 
-print("com.kagi.Orion latest version is", get_appstream_version("com.kagi.Orion"))
+print("io.github.preserved_interaction.Alma latest version is", get_appstream_version("io.github.preserved_interaction.Alma"))
 
 import gi
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk
 
-appstream = Gtk.UriLauncher(uri="appstream:com.kagi.Orion")
+appstream = Gtk.UriLauncher(uri="appstream:io.github.preserved_interaction.Alma")
 appstream.launch()

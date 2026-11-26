@@ -4,7 +4,7 @@
 	<name>${APPLICATION_NAME}</name>
 	<summary>${APPLICATION_SUMMARY}</summary>
 	<metadata_license>CC0-1.0</metadata_license>
-	<project_license>Commercial - Third party EULA</project_license>
+	<project_license>Apache-2.0</project_license>
 	<description>
 		<p>Disclaimer: This software is in active development (beta stage). Expect incomplete features and potential application instability (e.g., coredumps, crashes, or data loss may occur).</p>
         <p>This is potentially an unstable beta build intended for limited external testing only to gather early feedback.</p>

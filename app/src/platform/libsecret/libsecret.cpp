@@ -113,7 +113,7 @@ store_secret_string_impl(const char* app_id, const SecretSchema* schema, const c
 
     // Just a display label, not part of lookup key. This is displayed for example
     // in Seahorse password manager.
-    std::string label = "Orion Passwords";
+    std::string label = "Alma Passwords";
     if (is_test) {
         label += " (Test)";
     }

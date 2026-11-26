@@ -3754,14 +3754,14 @@ title_binding_transform_to(GBinding* binding, const GValue* from, GValue* to, gp
 
     // If Settings dialog is open, show "Settings — Orion"
     if (win && win->settings_dialog_open) {
-        std::string settings_title = std::string("Settings — ") + std::string(_("Orion"));
+        std::string settings_title = std::string("Settings — ") + std::string(_("Alma"));
         g_value_set_string(to, settings_title.c_str());
         return true;
     }
 
-    std::string title = std::string(_("Orion"));
+    std::string title = std::string(_("Alma"));
     if (tab_title && tab_title[0] != '\0') {
-        title = std::string(tab_title) + " — " + std::string(_("Orion"));
+        title = std::string(tab_title) + " — " + std::string(_("Alma"));
     }
     g_value_set_string(to, title.c_str());
     return true;
@@ -3823,7 +3823,7 @@ main_window_set_settings_dialog_open(MainWindow* self, gboolean open)
     if (!self) return;
     self->settings_dialog_open = open;
     if (open) {
-        std::string settings_title = std::string("Settings — ") + std::string(_("Orion"));
+        std::string settings_title = std::string("Settings — ") + std::string(_("Alma"));
         gtk_window_set_title(GTK_WINDOW(self), settings_title.c_str());
     } else {
         // restore title from the active tab
@@ -3832,7 +3832,7 @@ main_window_set_settings_dialog_open(MainWindow* self, gboolean open)
         const char* tab_title = NULL;
         if (view) tab_title = orion_webview_tab_view_get_title(view);
 
-        std::string title = std::string(_("Orion"));
+        std::string title = std::string(_("Alma"));
         if (tab_title && tab_title[0] != '\0') {
             // strip existing suffixes to avoid duplication
             std::string base = std::string(tab_title);
@@ -3844,7 +3844,7 @@ main_window_set_settings_dialog_open(MainWindow* self, gboolean open)
                 }
             }
             while (!base.empty() && base.back() == ' ') base.pop_back();
-            if (!base.empty()) title = base + " — " + std::string(_("Orion"));
+            if (!base.empty()) title = base + " — " + std::string(_("Alma"));
         }
         gtk_window_set_title(GTK_WINDOW(self), title.c_str());
     }

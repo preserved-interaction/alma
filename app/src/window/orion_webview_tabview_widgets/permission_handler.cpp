@@ -26,7 +26,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -102,7 +102,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -177,7 +177,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -320,7 +320,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -524,7 +524,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -602,7 +602,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -683,7 +683,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -764,7 +764,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -838,7 +838,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
@@ -902,7 +902,7 @@ public:
     std::string
     secondary_description() override
     {
-        return _("You can change this setting in Orion Websites preferences.");
+        return _("You can change this setting in Alma Websites preferences.");
     }
 
     TypeOfDialog
