@@ -42,11 +42,22 @@ if(NOT EXISTS ${FLATPAK_BINARY_DIR} OR NOT EXISTS ${FLATPAK_INSTALL_DIR})
         WORKING_DIRECTORY ${FLATPAK_BINARY_DIR}
         COMMAND_ERROR_IS_FATAL ANY
     )
+    if(WEBKIT_PREBUILT)
+        if(NOT WEBKIT_PREBUILT_TARBALL)
+            message(FATAL_ERROR "WEBKIT_PREBUILT needs WEBKIT_PREBUILT_TARBALL, see docs/VM-BUILD.md")
+        endif()
+        execute_process(
+            COMMAND tar --zstd -xf ${WEBKIT_PREBUILT_TARBALL} -C ${FLATPAK_INSTALL_DIR}/files
+            COMMAND_ECHO STDOUT
+            COMMAND_ERROR_IS_FATAL ANY
+        )
+    endif()
     execute_process(
         COMMAND flatpak build --share=network ${FLATPAK_INSTALL_DIR} cmake -G Ninja
             -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
             -DCMAKE_INSTALL_PREFIX=/app
             -DENABLE_WEBKIT=${ENABLE_WEBKIT}
+            -DWEBKIT_PREBUILT=${WEBKIT_PREBUILT}
             # When adding/changing/removing CMake variables here, always delete build/<preset> directory to ensure
             # that the changes take effect. Otherwise, CMake cache will not be updated and the changes will be ignored.
             -DORION_COMMON_USE_GLIB=${ORION_COMMON_USE_GLIB}

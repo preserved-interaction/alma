@@ -1,4 +1,5 @@
 include(GNUInstallDirs)
+option(WEBKIT_PREBUILT "Link against a WebKit already installed in the install prefix instead of building the submodule" OFF)
 add_library(WebKit STATIC ${WEBKIT_SOURCE_DIR}/../../cmake/dummy.cpp)
 install(TARGETS WebKit EXPORT orion_coreConfig
     RUNTIME DESTINATION bin
@@ -18,29 +19,35 @@ if(ENABLE_WEBKIT)
     set(WEBKIT_SOURCE_DIR "${WEBKIT_SOURCE_DIR}")
     set(WEBKIT_BINARY_DIR "${CMAKE_BINARY_DIR}/WebKit")
 
-	ExternalProject_Add(
-		WebKit_ExternalProject
-		BUILD_ALWAYS 1
-		SOURCE_DIR "${WEBKIT_SOURCE_DIR}"
-        BINARY_DIR "${WEBKIT_BINARY_DIR}"
-		CONFIGURE_COMMAND cmake
-            -DPORT=GTK
-            -DCMAKE_BUILD_TYPE=Release
-			-DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}
-			-DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
-            -DCMAKE_INSTALL_RPATH=${CMAKE_INSTALL_RPATH}
-			-DENABLE_SPEECH_SYNTHESIS=0
-            -DENABLE_WK_WEB_EXTENSIONS=1
-            -G Ninja
-            -S "${WEBKIT_SOURCE_DIR}"
-            -B "${WEBKIT_BINARY_DIR}"
-		BUILD_COMMAND cmake --build "${WEBKIT_BINARY_DIR}"
-		INSTALL_COMMAND cmake --build "${WEBKIT_BINARY_DIR}" --target install
-		USES_TERMINAL_PATCH 1
-		USES_TERMINAL_CONFIGURE 1
-		USES_TERMINAL_BUILD 1
-		LOG_INSTALL 1
-	)
+	if(WEBKIT_PREBUILT)
+		if(NOT EXISTS "${CMAKE_INSTALL_FULL_LIBDIR}/libwebkitgtk-6.0.so")
+			message(FATAL_ERROR "WEBKIT_PREBUILT is on but ${CMAKE_INSTALL_FULL_LIBDIR}/libwebkitgtk-6.0.so is missing. Extract a WebKit prefix tarball first, see docs/VM-BUILD.md")
+		endif()
+	else()
+		ExternalProject_Add(
+			WebKit_ExternalProject
+			BUILD_ALWAYS 1
+			SOURCE_DIR "${WEBKIT_SOURCE_DIR}"
+	        BINARY_DIR "${WEBKIT_BINARY_DIR}"
+			CONFIGURE_COMMAND cmake
+	            -DPORT=GTK
+	            -DCMAKE_BUILD_TYPE=Release
+				-DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}
+				-DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+	            -DCMAKE_INSTALL_RPATH=${CMAKE_INSTALL_RPATH}
+				-DENABLE_SPEECH_SYNTHESIS=0
+	            -DENABLE_WK_WEB_EXTENSIONS=1
+	            -G Ninja
+	            -S "${WEBKIT_SOURCE_DIR}"
+	            -B "${WEBKIT_BINARY_DIR}"
+			BUILD_COMMAND cmake --build "${WEBKIT_BINARY_DIR}"
+			INSTALL_COMMAND cmake --build "${WEBKIT_BINARY_DIR}" --target install
+			USES_TERMINAL_PATCH 1
+			USES_TERMINAL_CONFIGURE 1
+			USES_TERMINAL_BUILD 1
+			LOG_INSTALL 1
+		)
+	endif()
 	set(WebKit_FOUND 1)
 	set_target_properties(WebKit PROPERTIES OUTPUT_NAME "_dummy_")
 	target_include_directories(WebKit PUBLIC
@@ -56,5 +63,7 @@ if(ENABLE_WEBKIT)
 	target_compile_definitions(WebKit PUBLIC
 		ENABLE_WEBKIT=1
 	)
-	add_dependencies(WebKit WebKit_ExternalProject)
+	if(NOT WEBKIT_PREBUILT)
+		add_dependencies(WebKit WebKit_ExternalProject)
+	endif()
 endif()
