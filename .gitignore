@@ -19,3 +19,4 @@ install-dev/
 
 # Ignore .github files
 /.github/
+/artifacts/
