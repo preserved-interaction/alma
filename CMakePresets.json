@@ -131,6 +131,17 @@
                 "CMAKE_BUILD_TYPE": "Release",
                 "ENABLE_WEBKIT": "1"
             }
+        },
+        {
+            "name": "flatpak-system-webkit-release",
+            "inherits": [
+                "main-flatpak"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ENABLE_WEBKIT": "1",
+                "WEBKIT_SYSTEM": "ON"
+            }
         }
     ],
     "buildPresets": [
@@ -202,6 +213,14 @@
             "name": "flatpak-webkit-release",
             "configurePreset": "flatpak-webkit-release",
             "displayName": "Flatpak WebKit Release"
+        },
+        {
+            "inherits": [
+                "main"
+            ],
+            "name": "flatpak-system-webkit-release",
+            "configurePreset": "flatpak-system-webkit-release",
+            "displayName": "Flatpak System WebKit Release"
         },
         {
             "name": "webkit release flatpak",
