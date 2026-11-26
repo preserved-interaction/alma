@@ -69,7 +69,7 @@ git submodule update --init --depth 1
 cmake --preset "$PRESET"
 
 FLATPAK_DIR="build/$PRESET/install"
-flatpak build --share=network "$FLATPAK_DIR" cmake --build "/root/alma/build/$PRESET/build" --target WebKit_ExternalProject
+flatpak build --share=network --filesystem=/root/alma "$FLATPAK_DIR" cmake --build "/root/alma/build/$PRESET/build" --target WebKit_ExternalProject
 tar --zstd -cf "/root/$PREFIX_TARBALL" -C "$FLATPAK_DIR/files" .
 
 cmake --build --preset "$PRESET"

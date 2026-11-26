@@ -53,7 +53,7 @@ if(NOT EXISTS ${FLATPAK_BINARY_DIR} OR NOT EXISTS ${FLATPAK_INSTALL_DIR})
         )
     endif()
     execute_process(
-        COMMAND flatpak build --share=network ${FLATPAK_INSTALL_DIR} cmake -G Ninja
+        COMMAND flatpak build --share=network --filesystem=${CMAKE_SOURCE_DIR} ${FLATPAK_INSTALL_DIR} cmake -G Ninja
             -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
             -DCMAKE_INSTALL_PREFIX=/app
             -DENABLE_WEBKIT=${ENABLE_WEBKIT}
@@ -85,7 +85,7 @@ configure_file(cmake/app_icon_128.png ${FLATPAK_INSTALL_DIR}/files/share/icons/h
 configure_file(cmake/app_icon_256.png ${FLATPAK_INSTALL_DIR}/files/share/icons/hicolor/256x256/apps/${APPLICATION_ID}.png COPYONLY)
 
 add_custom_target(flatpak-build ALL
-    COMMAND flatpak build --share=network ${FLATPAK_INSTALL_DIR} cmake --build . --target install
+    COMMAND flatpak build --share=network --filesystem=${CMAKE_SOURCE_DIR} ${FLATPAK_INSTALL_DIR} cmake --build . --target install
     WORKING_DIRECTORY ${FLATPAK_BINARY_DIR}
     USES_TERMINAL
     VERBATIM
