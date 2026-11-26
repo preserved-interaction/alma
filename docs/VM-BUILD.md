@@ -1,5 +1,14 @@
 # Building WebKit on a throwaway VM
 
+You probably don't need this yet. The GNOME 51 Flatpak runtime ships WebKitGTK 2.54.3 with the web extensions API, and Alma builds and starts against it on a workstation with no WebKit compile at all:
+
+```
+cmake --preset flatpak-system-webkit-release
+cmake --build --preset flatpak-system-webkit-release
+```
+
+Build WebKit yourself when you want to patch the engine, move to a WebKit newer than the runtime's, or turn on a build flag the runtime leaves off. That is what this document covers.
+
 WebKit takes 3 to 4 GiB of RAM per build job. Kagi built it in about 30 minutes on 20 cores and 64 GiB. A 27 GiB workstation can't do that comfortably, so `scripts/vm-webkit-build.sh` rents a large server for the length of one build and deletes it afterwards.
 
 Nobody has run this script yet. Treat the first run as the test, and read "Failure modes" before starting it.
@@ -91,7 +100,7 @@ The script uses cloud-init instead of a saved snapshot on purpose. Snapshots kee
 
 Listed before the first run, in the order I expect to hit them.
 
-1. **WebKit 2.54.3 may not match the API Orion 0.4.3 was written against.** The public release lost its submodule pins, so this tag is a guess. A mismatch shows up as compile errors in `app/src` after WebKit itself builds. Fix by trying a neighbouring tag (`webkitgtk-2.52.x`, or a `main` commit from October 2026) and rerunning.
+1. **A WebKit built from source may behave differently from the runtime's.** Alma compiles against the runtime's 2.54.3, so the pinned tag is API-compatible. The source build adds `-DENABLE_WK_WEB_EXTENSIONS=1` and drops speech synthesis, and that combination is unbuilt here. Expect the first failure inside WebKit's own configure step, most likely a missing dependency in the SDK.
 2. **The prefix tarball may contain more or less than a local build needs.** It is the whole `/app` after the WebKit target, which includes the small libraries CMake installs at configure time. If the local link fails on a missing WebKit dependency, build the Flatpak fully on the VM and use `alma.flatpak` until the tarball is fixed.
 3. **`WEBKIT_PREBUILT` has never linked a real build.** The option is in `app/src/core_module/cmake/gtk/WebKit.cmake`. It skips the WebKit build and fails early if `libwebkitgtk-6.0.so` is not in the prefix.
 4. **Kagi recommends bare metal** and says virtualization can cause build errors. Their documented VM was WSL, so a KVM server with dedicated cores may be fine. If the build dies in odd ways, rent hourly bare metal instead (Scaleway Elastic Metal, Latitude.sh) and run the same remote commands by hand.
